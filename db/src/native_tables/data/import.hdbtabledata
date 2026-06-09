@@ -1,0 +1,115 @@
+{
+    "format_version": 1,
+    "imports": [
+        {
+            "target_table": "T_CUSTOMERS",
+            "import_settings": {
+                "include_filter": []
+            },
+            "source_data": {
+                "data_type": "CSV",
+                "file_name": "T_CUSTOMERS.csv",
+                "has_header": true,
+                "dialect": "HANA",
+                "type_config": {
+                    "delimiter": ",",
+                    "do_quote": true,
+                    "quote_character": "\""
+                }
+            }
+        },
+        {
+            "target_table": "T_ADDRESSES",
+            "import_settings": {
+                "import_columns":[
+                    "CUSTOMER_ID",
+                    "ADDRESS_ID",
+                    "STREET",
+                    "COMPLEMENT",
+                    "NUMBER",
+                    "ZIP_CODE"
+                ],
+                "include_filter": []
+            },
+            "source_data": {
+                "data_type": "CSV",
+                "file_name": "T_ADDRESSES.csv",
+                "has_header": true,
+                "dialect": "HANA",
+                "type_config": {
+                    "delimiter": ",",
+                    "do_quote": true,
+                    "quote_character": "\""
+                }
+            }
+        },
+        {
+            "target_table": "T_SHIPPING",
+            "import_settings": {
+                "include_filter": []
+            },
+            "source_data": {
+                "data_type": "CSV",
+                "file_name": "T_SHIPPING.csv",
+                "has_header": true,
+                "dialect": "HANA",
+                "type_config": {
+                    "delimiter": ",",
+                    "do_quote": true,
+                    "quote_character": "\""
+                }
+            }
+        },
+        {
+            "target_table": "T_PRODUCTS",
+            "import_settings": {
+                "include_filter": []
+            },
+            "source_data": {
+                "data_type": "CSV",
+                "file_name": "T_PRODUCTS.csv",
+                "has_header": true,
+                "dialect": "HANA",
+                "type_config": {
+                    "delimiter": ",",
+                    "do_quote": true,
+                    "quote_character": "\""
+                }
+            }
+        },
+        {
+            "target_table": "T_ORDER_ITEMS",
+            "import_settings": {
+                "include_filter": []
+            },
+            "source_data": {
+                "data_type": "CSV",
+                "file_name": "T_ORDER_ITEMS.csv",
+                "has_header": true,
+                "dialect": "HANA",
+                "type_config": {
+                    "delimiter": ",",
+                    "do_quote": true,
+                    "quote_character": "\""
+                }
+            }
+        },
+        {
+            "target_table": "T_ORDERS",
+            "import_settings": {
+                "include_filter": []
+            },
+            "source_data": {
+                "data_type": "CSV",
+                "file_name": "T_ORDERS.csv",
+                "has_header": true,
+                "dialect": "HANA",
+                "type_config": {
+                    "delimiter": ",",
+                    "do_quote": true,
+                    "quote_character": "\""
+                }
+            }
+        }
+    ]
+}
