@@ -1,0 +1,67 @@
+{
+  "role": {
+    "name": "ROLE_APP_CRUD_2",
+    "object_privileges": [
+      {
+        "name": "T_CUSTOMERS",
+        "type": "TABLE",
+        "privileges": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE"
+        ]
+      },
+      {
+        "name": "T_ADDRESSES",
+        "type": "TABLE",
+        "privileges": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE"
+        ]
+      },
+      {
+        "name": "T_SHIPPING",
+        "type": "TABLE",
+        "privileges": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE"
+        ]
+      },
+      {
+        "name": "T_ORDER_ITEMS",
+        "type": "TABLE",
+        "privileges": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE"
+        ]
+      },
+      {
+        "name": "T_ORDERS",
+        "type": "TABLE",
+        "privileges": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE"
+        ]
+      },
+      {
+        "name": "T_PRODUCTS",
+        "type": "TABLE",
+        "privileges": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE"
+        ]
+      }
+    ]
+  }
+}

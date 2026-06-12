@@ -1,0 +1,10 @@
+{
+  "grantor-service": {
+    "object_owner": {
+      "roles": ["ROLE_APP_CRUD_2"]
+    },
+    "application_user": {
+      "roles": ["ROLE_APP_CRUD_2"]
+    }
+  }
+}

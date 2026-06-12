@@ -1,5 +1,5 @@
 {
-	"minimum_feature_version": "1015",
+	"minimum_feature_version": "1006",
 	"file_suffixes": {
 		"hdbapplicationtime": {
 			"plugin_name": "com.sap.hana.di.applicationtime"
@@ -135,21 +135,6 @@
 		},
 		"hdbvirtualtableconfig": {
 			"plugin_name": "com.sap.hana.di.virtualtable.config"
-		},
-		"hdbschedulerjob": {
-			"plugin_name": "com.sap.hana.di.schedulerjob"
-		},
-		"hdbeshconfig": {
-            "plugin_name": "com.sap.hana.di.eshconfig"
-        },
-		"hdbstructuredfilter": {
-			"plugin_name": "com.sap.hana.di.structuredfilter"
-		},
-		"hdbfabricvirtualtable": {
-			"plugin_name": "com.sap.hana.di.sharedreplica"
-		},
-		"hdbcollectionadjindex": {
-			"plugin_name": "com.sap.hana.di.collection.adjacency_index"
 		}
 	}
 }
