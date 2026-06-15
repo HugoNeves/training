@@ -1,16 +1,40 @@
 _schema-version: "2.1"
 ID: training
 version: 0.0.1
+
 modules:
-- name: db
-  type: hdb
-  path: db
-  requires:
-  - name: hdi_db
-    properties:
-      TARGET_CONTAINER: ~{hdi-container-name}
+  - name: db
+    type: hdb
+    path: db
+    requires:
+      - name: hdi_db
+        properties:
+          TARGET_CONTAINER: ~{hdi-container-name}
+
+  - name: training-srv
+    type: nodejs
+    path: srv
+    requires:
+      - name: hdi_db
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+
+  - name: training-app
+    type: html5
+    path: app/management
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          forwardAuthToken: true
+          strictSSL: false
+          name: management
+          url: ~{srv-url}
+
 resources:
-- name: hdi_db
-  type: com.sap.xs.hdi-container
-  properties:
-    hdi-container-name: ${service-name}
+  - name: hdi_db
+    type: com.sap.xs.hdi-container
+    properties:
+      hdi-container-name: ${service-name}

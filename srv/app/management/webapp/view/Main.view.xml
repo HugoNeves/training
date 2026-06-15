@@ -1,0 +1,143 @@
+<mvc:View
+    controllerName="management.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:t="sap.ui.table"
+    displayBlock="true">
+
+    <App>
+        <pages>
+            <Page title="Management App">
+                <content>
+                    <IconTabBar id="tabBar" select=".onTabSelect" expandable="false" stretchContentHeight="true">
+                        <items>
+
+                            <IconTabFilter text="Customers" key="Customers">
+                                <content>
+                                    <t:Table id="customersTable" rows="{/Customers}" visibleRowCount="15" enableBusyIndicator="true">
+                                        <t:toolbar>
+                                            <Toolbar>
+                                                <SearchField placeholder="Search customers..." liveChange=".onSearch" width="30%"/>
+                                                <ToolbarSpacer/>
+                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                            </Toolbar>
+                                        </t:toolbar>
+                                        <t:columns>
+                                            <t:Column width="80px"><Label text="ID"/><t:template><Text text="{CUSTOMER_ID}"/></t:template></t:Column>
+                                            <t:Column><Label text="Name"/><t:template><Text text="{NAME}"/></t:template></t:Column>
+                                            <t:Column><Label text="Email"/><t:template><Text text="{EMAIL}"/></t:template></t:Column>
+                                            <t:Column><Label text="Phone"/><t:template><Text text="{PHONE}"/></t:template></t:Column>
+                                            <t:Column><Label text="Since"/><t:template><Text text="{SINCE}"/></t:template></t:Column>
+                                        </t:columns>
+                                    </t:Table>
+                                </content>
+                            </IconTabFilter>
+
+                            <IconTabFilter text="Orders" key="Orders">
+                                <content>
+                                    <t:Table id="ordersTable" rows="{/Orders}" visibleRowCount="15" enableBusyIndicator="true">
+                                        <t:toolbar>
+                                            <Toolbar>
+                                                <SearchField placeholder="Search orders..." liveChange=".onSearch" width="30%"/>
+                                                <ToolbarSpacer/>
+                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                            </Toolbar>
+                                        </t:toolbar>
+                                        <t:columns>
+                                            <t:Column width="80px"><Label text="Order ID"/><t:template><Text text="{ORDER_ID}"/></t:template></t:Column>
+                                            <t:Column><Label text="Customer ID"/><t:template><Text text="{CUSTOMER_ID}"/></t:template></t:Column>
+                                            <t:Column><Label text="Date"/><t:template><Text text="{ORDER_DATE}"/></t:template></t:Column>
+                                            <t:Column><Label text="Address ID"/><t:template><Text text="{ADDRESS_ID}"/></t:template></t:Column>
+                                        </t:columns>
+                                    </t:Table>
+                                </content>
+                            </IconTabFilter>
+
+                            <IconTabFilter text="Products" key="Products">
+                                <content>
+                                    <t:Table id="productsTable" rows="{/Products}" visibleRowCount="15" enableBusyIndicator="true">
+                                        <t:toolbar>
+                                            <Toolbar>
+                                                <SearchField placeholder="Search products..." liveChange=".onSearch" width="30%"/>
+                                                <ToolbarSpacer/>
+                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                            </Toolbar>
+                                        </t:toolbar>
+                                        <t:columns>
+                                            <t:Column width="80px"><Label text="ID"/><t:template><Text text="{PRODUCT_ID}"/></t:template></t:Column>
+                                            <t:Column><Label text="Description"/><t:template><Text text="{DESCRIPTIONS}"/></t:template></t:Column>
+                                            <t:Column><Label text="Unit Price"/><t:template><Text text="{UNIT_PRICE}"/></t:template></t:Column>
+                                            <t:Column><Label text="Unit Cost"/><t:template><Text text="{UNIT_COST}"/></t:template></t:Column>
+                                            <t:Column><Label text="Unit Weight"/><t:template><Text text="{UNIT_WEIGHT}"/></t:template></t:Column>
+                                        </t:columns>
+                                    </t:Table>
+                                </content>
+                            </IconTabFilter>
+
+                            <IconTabFilter text="Addresses" key="Addresses">
+                                <content>
+                                    <t:Table id="addressesTable" rows="{/Addresses}" visibleRowCount="15" enableBusyIndicator="true">
+                                        <t:toolbar>
+                                            <Toolbar>
+                                                <SearchField placeholder="Search addresses..." liveChange=".onSearch" width="30%"/>
+                                                <ToolbarSpacer/>
+                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                            </Toolbar>
+                                        </t:toolbar>
+                                        <t:columns>
+                                            <t:Column width="100px"><Label text="Customer ID"/><t:template><Text text="{CUSTOMER_ID}"/></t:template></t:Column>
+                                            <t:Column width="100px"><Label text="Address ID"/><t:template><Text text="{ADDRESS_ID}"/></t:template></t:Column>
+                                            <t:Column><Label text="Street"/><t:template><Text text="{STREET}"/></t:template></t:Column>
+                                            <t:Column width="80px"><Label text="Number"/><t:template><Text text="{NUMBER}"/></t:template></t:Column>
+                                            <t:Column><Label text="Complement"/><t:template><Text text="{COMPLEMENT}"/></t:template></t:Column>
+                                            <t:Column width="100px"><Label text="ZIP Code"/><t:template><Text text="{ZIP_CODE}"/></t:template></t:Column>
+                                        </t:columns>
+                                    </t:Table>
+                                </content>
+                            </IconTabFilter>
+
+                            <IconTabFilter text="Order Items" key="OrderItems">
+                                <content>
+                                    <t:Table id="orderItemsTable" rows="{/OrderItems}" visibleRowCount="15" enableBusyIndicator="true">
+                                        <t:toolbar>
+                                            <Toolbar>
+                                                <SearchField placeholder="Search order items..." liveChange=".onSearch" width="30%"/>
+                                                <ToolbarSpacer/>
+                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                            </Toolbar>
+                                        </t:toolbar>
+                                        <t:columns>
+                                            <t:Column width="100px"><Label text="Order ID"/><t:template><Text text="{ORDER_ID}"/></t:template></t:Column>
+                                            <t:Column width="80px"><Label text="Item ID"/><t:template><Text text="{ITEM_ID}"/></t:template></t:Column>
+                                            <t:Column width="100px"><Label text="Product ID"/><t:template><Text text="{PRODUCT_ID}"/></t:template></t:Column>
+                                            <t:Column width="100px"><Label text="Quantity"/><t:template><Text text="{QUANTITY}"/></t:template></t:Column>
+                                        </t:columns>
+                                    </t:Table>
+                                </content>
+                            </IconTabFilter>
+
+                            <IconTabFilter text="Shipping" key="Shipping">
+                                <content>
+                                    <t:Table id="shippingTable" rows="{/Shipping}" visibleRowCount="15" enableBusyIndicator="true">
+                                        <t:toolbar>
+                                            <Toolbar>
+                                                <SearchField placeholder="Search shipping..." liveChange=".onSearch" width="30%"/>
+                                                <ToolbarSpacer/>
+                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                            </Toolbar>
+                                        </t:toolbar>
+                                        <t:columns>
+                                            <t:Column width="120px"><Label text="ZIP Code"/><t:template><Text text="{ZIP_CODE}"/></t:template></t:Column>
+                                            <t:Column><Label text="Shipping Rate per Weight"/><t:template><Text text="{SHIPPING_RATE_PER_WEIGHT}"/></t:template></t:Column>
+                                        </t:columns>
+                                    </t:Table>
+                                </content>
+                            </IconTabFilter>
+
+                        </items>
+                    </IconTabBar>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

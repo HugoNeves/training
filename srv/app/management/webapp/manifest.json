@@ -1,0 +1,23 @@
+{
+    "sap.app": {
+        "id": "management",
+        "type": "application",
+        "title": "Management App",
+        "dataSources": {
+            "mainService": {
+                "uri": "/management/",
+                "type": "OData",
+                "settings": { "odataVersion": "4.0" }
+            }
+        }
+    },
+    "sap.ui": { "technology": "UI5" },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "management.view.Main",
+            "type": "XML",
+            "id": "mainView"
+        },
+        "routing": {}
+    }
+}
