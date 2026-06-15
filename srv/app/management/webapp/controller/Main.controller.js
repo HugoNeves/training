@@ -7,8 +7,9 @@ sap.ui.define([
     "sap/m/Input",
     "sap/m/Label",
     "sap/m/VBox",
-    "sap/m/MessageToast"
-], function (Controller, Filter, FilterOperator, Dialog, Button, Input, Label, VBox, MessageToast) {
+    "sap/m/MessageToast",
+    "sap/m/MessageBox"
+], function (Controller, Filter, FilterOperator, Dialog, Button, Input, Label, VBox, MessageToast, MessageBox) {
 
     var mSearchFields = {
         Customers:  ["NAME", "EMAIL", "PHONE"],
@@ -28,47 +29,55 @@ sap.ui.define([
         Shipping:   "shippingTable"
     }
 
-    var mFormFields = {
-    Customers: [
-        { id: "CUSTOMER_ID", label: "Customer ID", required: true, autoId: true },
-        { id: "NAME",        label: "Name",        required: true },
-        { id: "EMAIL",       label: "Email" },
-        { id: "PHONE",       label: "Phone" },
-        { id: "SINCE",       label: "Since",       autoDate: true }
-    ],
-    Orders: [
-        { id: "ORDER_ID",    label: "Order ID",    required: true, autoId: true },
-        { id: "CUSTOMER_ID", label: "Customer ID", required: true },
-        { id: "ORDER_DATE",  label: "Order Date",  autoDate: true },
-        { id: "ADDRESS_ID",  label: "Address ID" }
-    ],
-    Products: [
-        { id: "PRODUCT_ID",   label: "Product ID",  required: true, autoId: true },
-        { id: "DESCRIPTIONS", label: "Description" },
-        { id: "UNIT_PRICE",   label: "Unit Price" },
-        { id: "UNIT_COST",    label: "Unit Cost" },
-        { id: "UNIT_WEIGHT",  label: "Unit Weight" }
-    ],
-    Addresses: [
-        { id: "CUSTOMER_ID", label: "Customer ID", required: true },
-        { id: "ADDRESS_ID",  label: "Address ID",  required: true, autoId: true },
-        { id: "STREET",      label: "Street" },
-        { id: "NUMBER",      label: "Number" },
-        { id: "COMPLEMENT",  label: "Complement" },
-        { id: "ZIP_CODE",    label: "ZIP Code" }
-    ],
-    OrderItems: [
-        { id: "ORDER_ID",   label: "Order ID",   required: true },
-        { id: "ITEM_ID",    label: "Item ID",    required: true, autoId: true },
-        { id: "PRODUCT_ID", label: "Product ID" },
-        { id: "QUANTITY",   label: "Quantity" }
-    ],
-    Shipping: [
-        { id: "ZIP_CODE",                 label: "ZIP Code",               required: true },
-        { id: "SHIPPING_RATE_PER_WEIGHT", label: "Shipping Rate per Weight" }
-    ]
-}
+    var mKeys = {
+        Customers:  [{ name: "CUSTOMER_ID", type: "int" }],
+        Orders:     [{ name: "ORDER_ID",    type: "int" }],
+        OrderItems: [{ name: "ORDER_ID",    type: "int" }, { name: "ITEM_ID",    type: "int" }],
+        Products:   [{ name: "PRODUCT_ID",  type: "int" }],
+        Addresses:  [{ name: "CUSTOMER_ID", type: "int" }, { name: "ADDRESS_ID", type: "int" }],
+        Shipping:   [{ name: "ZIP_CODE",    type: "string" }]
+    }
 
+    var mFormFields = {
+        Customers: [
+            { id: "CUSTOMER_ID", label: "Customer ID", required: true,  autoId: true },
+            { id: "NAME",        label: "Name",        required: true },
+            { id: "EMAIL",       label: "Email" },
+            { id: "PHONE",       label: "Phone" },
+            { id: "SINCE",       label: "Since",       autoDate: true }
+        ],
+        Orders: [
+            { id: "ORDER_ID",    label: "Order ID",    required: true, autoId: true },
+            { id: "CUSTOMER_ID", label: "Customer ID", required: true },
+            { id: "ORDER_DATE",  label: "Order Date",  autoDate: true },
+            { id: "ADDRESS_ID",  label: "Address ID" }
+        ],
+        Products: [
+            { id: "PRODUCT_ID",   label: "Product ID",  required: true, autoId: true },
+            { id: "DESCRIPTIONS", label: "Description" },
+            { id: "UNIT_PRICE",   label: "Unit Price" },
+            { id: "UNIT_COST",    label: "Unit Cost" },
+            { id: "UNIT_WEIGHT",  label: "Unit Weight" }
+        ],
+        Addresses: [
+            { id: "CUSTOMER_ID", label: "Customer ID", required: true },
+            { id: "ADDRESS_ID",  label: "Address ID",  required: true, autoId: true },
+            { id: "STREET",      label: "Street" },
+            { id: "NUMBER",      label: "Number" },
+            { id: "COMPLEMENT",  label: "Complement" },
+            { id: "ZIP_CODE",    label: "ZIP Code" }
+        ],
+        OrderItems: [
+            { id: "ORDER_ID",   label: "Order ID",   required: true },
+            { id: "ITEM_ID",    label: "Item ID",    required: true, autoId: true },
+            { id: "PRODUCT_ID", label: "Product ID" },
+            { id: "QUANTITY",   label: "Quantity" }
+        ],
+        Shipping: [
+            { id: "ZIP_CODE",                 label: "ZIP Code",               required: true },
+            { id: "SHIPPING_RATE_PER_WEIGHT", label: "Shipping Rate per Weight" }
+        ]
+    }
 
     return Controller.extend("management.controller.Main", {
 
@@ -76,89 +85,179 @@ sap.ui.define([
             var sQuery   = oEvent.getParameter("newValue")
             var sKey     = this.byId("tabBar").getSelectedKey()
             var oBinding = this.byId(mTableIds[sKey]).getBinding("rows")
-
             if (!sQuery) { oBinding.filter([]); return }
-
             var aFilters = mSearchFields[sKey].map(function (sField) {
                 return new Filter(sField, FilterOperator.Contains, sQuery)
             })
             oBinding.filter(new Filter({ filters: aFilters, and: false }))
         },
 
+        // ── helpers ────────────────────────────────────────────────
+
+        _getSelectedData: function (sEntity) {
+            var oTable = this.byId(mTableIds[sEntity])
+            var iIndex = oTable.getSelectedIndex()
+            if (iIndex < 0) { MessageToast.show("Please select a row first"); return null }
+            var oContext = oTable.getRows()[iIndex].getBindingContext()
+            var oData = {}
+            mFormFields[sEntity].forEach(function (f) {
+                oData[f.id] = oContext.getProperty(f.id)
+            })
+            return oData
+        },
+
+        _buildODataKey: function (sEntity, oData) {
+            var aKeys = mKeys[sEntity]
+            if (aKeys.length === 1) {
+                var k = aKeys[0]
+                return k.type === "string"
+                    ? "('" + oData[k.name] + "')"
+                    : "("  + oData[k.name] + ")"
+            }
+            return "(" + aKeys.map(function (k) {
+                return k.name + "=" + (k.type === "string" ? "'" + oData[k.name] + "'" : oData[k.name])
+            }).join(",") + ")"
+        },
+
+        _openFormDialog: function (sTitle, aItems, fnSave) {
+            var oDialog = new Dialog({
+                title: sTitle,
+                contentWidth: "380px",
+                content: [new VBox({ items: aItems }).addStyleClass("sapUiSmallMargin")],
+                beginButton: new Button({ text: "Save", type: "Emphasized", press: fnSave }),
+                endButton:   new Button({ text: "Cancel", press: function () { oDialog.close() } }),
+                afterClose:  function () { oDialog.destroy() }
+            })
+            this.getView().addDependent(oDialog)
+            oDialog.open()
+            return oDialog
+        },
+
+        // ── NEW ────────────────────────────────────────────────────
+
         onAdd: function () {
-    var sEntity = this.byId("tabBar").getSelectedKey()
-    this._sCurrentEntity = sEntity
-    this._aInputs = []
+            var sEntity = this.byId("tabBar").getSelectedKey()
+            this._sCurrentEntity = sEntity
+            this._aInputs = []
 
-    var aItems = []
-    mFormFields[sEntity].forEach(function (oField) {
-        aItems.push(new Label({ text: oField.label, required: !!oField.required }))
-        var oInput = new Input({ placeholder: oField.label, width: "100%" })
+            var aItems = []
+            mFormFields[sEntity].forEach(function (oField) {
+                aItems.push(new Label({ text: oField.label, required: !!oField.required }))
+                var oInput = new Input({ placeholder: oField.label, width: "100%" })
+                if (oField.autoDate) oInput.setValue(new Date().toISOString().split("T")[0])
+                this._aInputs.push({ field: oField, input: oInput })
+                aItems.push(oInput)
+            }.bind(this))
 
-        if (oField.autoDate) {
-            oInput.setValue(new Date().toISOString().split("T")[0])
-        }
+            this._oAddDialog = this._openFormDialog("New " + sEntity, aItems, this.onSaveNew.bind(this))
+            this._prefillIds(sEntity)
+        },
 
-        this._aInputs.push({ field: oField, input: oInput })
-        aItems.push(oInput)
-    }.bind(this))
-
-    var oDialog = new Dialog({
-        title: "New " + sEntity,
-        contentWidth: "380px",
-        content: [new VBox({ items: aItems }).addStyleClass("sapUiSmallMargin")],
-        beginButton: new Button({ text: "Save", type: "Emphasized", press: this.onSaveNew.bind(this) }),
-        endButton:   new Button({ text: "Cancel", press: function () { oDialog.close() } }),
-        afterClose:  function () { oDialog.destroy() }
-    })
-
-    this.getView().addDependent(oDialog)
-    this._oAddDialog = oDialog
-    oDialog.open()
-
-    this._prefillIds(sEntity)   // ← fetch max IDs async after dialog opens
-},
-
-_prefillIds: function (sEntity) {
-    mFormFields[sEntity]
-        .filter(function (f) { return f.autoId })
-        .forEach(function (oField) {
-            fetch("/management/" + sEntity + "?$orderby=" + oField.id + "%20desc&$top=1&$select=" + oField.id)
-                .then(function (res) { return res.json() })
-                .then(function (data) {
-                    var aRows = data.value || []
-                    var nMax  = aRows.length > 0 ? (parseInt(aRows[0][oField.id]) || 0) : 0
-                    var oEntry = this._aInputs.find(function (i) { return i.field.id === oField.id })
-                    if (oEntry) oEntry.input.setValue(String(nMax + 1))
-                }.bind(this))
-                .catch(function () {})
-        }.bind(this))
-},
-
+        _prefillIds: function (sEntity) {
+            mFormFields[sEntity].filter(function (f) { return f.autoId }).forEach(function (oField) {
+                fetch("/management/" + sEntity + "?$orderby=" + oField.id + "%20desc&$top=1&$select=" + oField.id)
+                    .then(function (r) { return r.json() })
+                    .then(function (d) {
+                        var nMax = (d.value || []).length > 0 ? (parseInt(d.value[0][oField.id]) || 0) : 0
+                        var oEntry = this._aInputs.find(function (i) { return i.field.id === oField.id })
+                        if (oEntry) oEntry.input.setValue(String(nMax + 1))
+                    }.bind(this))
+                    .catch(function () {})
+            }.bind(this))
+        },
 
         onSaveNew: function () {
             var oData = {}
-            this._aInputs.forEach(function (oItem) {
-                var sVal = oItem.input.getValue()
-                oData[oItem.field.id] = sVal !== "" ? sVal : null
+            this._aInputs.forEach(function (o) {
+                var v = o.input.getValue(); oData[o.field.id] = v !== "" ? v : null
             })
-
             fetch("/management/" + this._sCurrentEntity, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(oData)
             })
-            .then(function (res) {
-                if (!res.ok) return res.text().then(function (t) { throw new Error(t) })
-                return res.json()
-            })
+            .then(function (r) { if (!r.ok) return r.text().then(function (t) { throw new Error(t) }); return r.json() })
             .then(function () {
-                MessageToast.show("Record created successfully")
+                MessageToast.show("Record created")
                 this._oAddDialog.close()
                 this.byId(mTableIds[this._sCurrentEntity]).getBinding("rows").refresh()
             }.bind(this))
-            .catch(function (err) {
-                MessageToast.show("Error: " + err.message)
+            .catch(function (e) { MessageToast.show("Error: " + e.message) })
+        },
+
+        // ── EDIT ───────────────────────────────────────────────────
+
+        onEdit: function () {
+            var sEntity = this.byId("tabBar").getSelectedKey()
+            var oData   = this._getSelectedData(sEntity)
+            if (!oData) return
+
+            this._sCurrentEntity = sEntity
+            this._oEditData      = oData
+            this._aInputs        = []
+
+            var aKeyNames = mKeys[sEntity].map(function (k) { return k.name })
+            var aItems    = []
+
+            mFormFields[sEntity].forEach(function (oField) {
+                aItems.push(new Label({ text: oField.label, required: !!oField.required }))
+                var oInput = new Input({
+                    value:    oData[oField.id] !== null && oData[oField.id] !== undefined ? String(oData[oField.id]) : "",
+                    width:    "100%",
+                    editable: aKeyNames.indexOf(oField.id) === -1
+                })
+                this._aInputs.push({ field: oField, input: oInput })
+                aItems.push(oInput)
+            }.bind(this))
+
+            this._oEditDialog = this._openFormDialog("Edit " + sEntity, aItems, this.onSaveEdit.bind(this))
+        },
+
+        onSaveEdit: function () {
+            var sEntity = this._sCurrentEntity
+            var oData   = {}
+            this._aInputs.forEach(function (o) {
+                var v = o.input.getValue(); oData[o.field.id] = v !== "" ? v : null
+            })
+            fetch("/management/" + sEntity + this._buildODataKey(sEntity, this._oEditData), {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(oData)
+            })
+            .then(function (r) {
+                if (!r.ok) return r.text().then(function (t) { throw new Error(t) })
+                return r.status === 204 ? null : r.json()
+            })
+            .then(function () {
+                MessageToast.show("Record updated")
+                this._oEditDialog.close()
+                this.byId(mTableIds[sEntity]).getBinding("rows").refresh()
+            }.bind(this))
+            .catch(function (e) { MessageToast.show("Error: " + e.message) })
+        },
+
+        // ── DELETE ─────────────────────────────────────────────────
+
+        onDelete: function () {
+            var sEntity = this.byId("tabBar").getSelectedKey()
+            var oTable  = this.byId(mTableIds[sEntity])
+            var oData   = this._getSelectedData(sEntity)
+            if (!oData) return
+
+            MessageBox.confirm("Delete this record permanently?", {
+                onClose: function (sAction) {
+                    if (sAction !== MessageBox.Action.OK) return
+                    fetch("/management/" + sEntity + this._buildODataKey(sEntity, oData), {
+                        method: "DELETE"
+                    })
+                    .then(function (r) { if (!r.ok) throw new Error("Delete failed") })
+                    .then(function () {
+                        MessageToast.show("Record deleted")
+                        oTable.getBinding("rows").refresh()
+                        oTable.setSelectedIndex(-1)
+                    }.bind(this))
+                    .catch(function (e) { MessageToast.show("Error: " + e.message) })
+                }.bind(this)
             })
         },
 

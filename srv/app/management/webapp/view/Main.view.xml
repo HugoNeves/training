@@ -14,11 +14,13 @@
 
                             <IconTabFilter text="Customers" key="Customers">
                                 <content>
-                                    <t:Table id="customersTable" rows="{/Customers}" visibleRowCount="15" enableBusyIndicator="true">
+                                    <t:Table id="customersTable" rows="{/Customers}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
                                                 <SearchField placeholder="Search customers..." liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
+                                                <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
+                                                <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
                                                 <Button text="New" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
@@ -35,11 +37,13 @@
 
                             <IconTabFilter text="Orders" key="Orders">
                                 <content>
-                                    <t:Table id="ordersTable" rows="{/Orders}" visibleRowCount="15" enableBusyIndicator="true">
+                                    <t:Table id="ordersTable" rows="{/Orders}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
                                                 <SearchField placeholder="Search orders..." liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
+                                                <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
+                                                <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
                                                 <Button text="New" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
@@ -55,11 +59,13 @@
 
                             <IconTabFilter text="Products" key="Products">
                                 <content>
-                                    <t:Table id="productsTable" rows="{/Products}" visibleRowCount="15" enableBusyIndicator="true">
+                                    <t:Table id="productsTable" rows="{/Products}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
                                                 <SearchField placeholder="Search products..." liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
+                                                <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
+                                                <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
                                                 <Button text="New" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
@@ -76,11 +82,13 @@
 
                             <IconTabFilter text="Addresses" key="Addresses">
                                 <content>
-                                    <t:Table id="addressesTable" rows="{/Addresses}" visibleRowCount="15" enableBusyIndicator="true">
+                                    <t:Table id="addressesTable" rows="{/Addresses}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
                                                 <SearchField placeholder="Search addresses..." liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
+                                                <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
+                                                <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
                                                 <Button text="New" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
@@ -98,11 +106,13 @@
 
                             <IconTabFilter text="Order Items" key="OrderItems">
                                 <content>
-                                    <t:Table id="orderItemsTable" rows="{/OrderItems}" visibleRowCount="15" enableBusyIndicator="true">
+                                    <t:Table id="orderItemsTable" rows="{/OrderItems}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
                                                 <SearchField placeholder="Search order items..." liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
+                                                <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
+                                                <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
                                                 <Button text="New" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
@@ -118,11 +128,13 @@
 
                             <IconTabFilter text="Shipping" key="Shipping">
                                 <content>
-                                    <t:Table id="shippingTable" rows="{/Shipping}" visibleRowCount="15" enableBusyIndicator="true">
+                                    <t:Table id="shippingTable" rows="{/Shipping}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
                                                 <SearchField placeholder="Search shipping..." liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
+                                                <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
+                                                <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
                                                 <Button text="New" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
