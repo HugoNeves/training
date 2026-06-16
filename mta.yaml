@@ -1,3 +1,6 @@
+# Mock data branch - mta.yaml not used locally
+# Run with: cds watch
+
 _schema-version: "2.1"
 ID: training
 version: 0.0.1

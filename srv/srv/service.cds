@@ -1,7 +1,5 @@
 service ManagementService @(path: '/management') {
 
-    @cds.persistence.exists
-    @cds.persistence.name: 'T_CUSTOMERS'
     entity Customers {
         key CUSTOMER_ID : Integer;
         NAME            : String(255);
@@ -10,8 +8,6 @@ service ManagementService @(path: '/management') {
         SINCE           : Date;
     }
 
-    @cds.persistence.exists
-    @cds.persistence.name: 'T_ORDERS'
     entity Orders {
         key ORDER_ID    : Integer;
         CUSTOMER_ID     : Integer;
@@ -19,8 +15,6 @@ service ManagementService @(path: '/management') {
         ADDRESS_ID      : Integer;
     }
 
-    @cds.persistence.exists
-    @cds.persistence.name: 'T_ORDER_ITEMS'
     entity OrderItems {
         key ORDER_ID    : Integer;
         key ITEM_ID     : Integer;
@@ -28,8 +22,6 @@ service ManagementService @(path: '/management') {
         QUANTITY        : Integer;
     }
 
-    @cds.persistence.exists
-    @cds.persistence.name: 'T_PRODUCTS'
     entity Products {
         key PRODUCT_ID  : Integer;
         DESCRIPTIONS    : String(255);
@@ -38,8 +30,6 @@ service ManagementService @(path: '/management') {
         UNIT_WEIGHT     : Double;
     }
 
-    @cds.persistence.exists
-    @cds.persistence.name: 'T_ADDRESSES'
     entity Addresses {
         key CUSTOMER_ID : Integer;
         key ADDRESS_ID  : Integer;
@@ -49,8 +39,6 @@ service ManagementService @(path: '/management') {
         ZIP_CODE        : String(9);
     }
 
-    @cds.persistence.exists
-    @cds.persistence.name: 'T_SHIPPING'
     entity Shipping {
         key ZIP_CODE                : String(9);
         SHIPPING_RATE_PER_WEIGHT    : Double;

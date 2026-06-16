@@ -1,12 +1,12 @@
 const cds = require('@sap/cds')
 
 const ENTITY_CONFIG = {
-    Customers:  { table: 'T_CUSTOMERS',   cols: ['CUSTOMER_ID','NAME','EMAIL','PHONE','SINCE'],                              keys: ['CUSTOMER_ID'] },
-    Orders:     { table: 'T_ORDERS',      cols: ['ORDER_ID','CUSTOMER_ID','ORDER_DATE','ADDRESS_ID'],                        keys: ['ORDER_ID'] },
-    OrderItems: { table: 'T_ORDER_ITEMS', cols: ['ORDER_ID','ITEM_ID','PRODUCT_ID','QUANTITY'],                              keys: ['ORDER_ID','ITEM_ID'] },
-    Products:   { table: 'T_PRODUCTS',    cols: ['PRODUCT_ID','DESCRIPTIONS','UNIT_PRICE','UNIT_COST','UNIT_WEIGHT'],        keys: ['PRODUCT_ID'] },
-    Addresses:  { table: 'T_ADDRESSES',   cols: ['CUSTOMER_ID','ADDRESS_ID','STREET','NUMBER','COMPLEMENT','ZIP_CODE'],      keys: ['CUSTOMER_ID','ADDRESS_ID'] },
-    Shipping:   { table: 'T_SHIPPING',    cols: ['ZIP_CODE','SHIPPING_RATE_PER_WEIGHT'],                                     keys: ['ZIP_CODE'] }
+    Customers:  { table: 'ManagementService.Customers',   cols: ['CUSTOMER_ID','NAME','EMAIL','PHONE','SINCE'],                              keys: ['CUSTOMER_ID'] },
+    Orders:     { table: 'ManagementService.Orders',      cols: ['ORDER_ID','CUSTOMER_ID','ORDER_DATE','ADDRESS_ID'],                        keys: ['ORDER_ID'] },
+    OrderItems: { table: 'ManagementService.OrderItems',  cols: ['ORDER_ID','ITEM_ID','PRODUCT_ID','QUANTITY'],                              keys: ['ORDER_ID','ITEM_ID'] },
+    Products:   { table: 'ManagementService.Products',    cols: ['PRODUCT_ID','DESCRIPTIONS','UNIT_PRICE','UNIT_COST','UNIT_WEIGHT'],        keys: ['PRODUCT_ID'] },
+    Addresses:  { table: 'ManagementService.Addresses',   cols: ['CUSTOMER_ID','ADDRESS_ID','STREET','NUMBER','COMPLEMENT','ZIP_CODE'],      keys: ['CUSTOMER_ID','ADDRESS_ID'] },
+    Shipping:   { table: 'ManagementService.Shipping',    cols: ['ZIP_CODE','SHIPPING_RATE_PER_WEIGHT'],                                     keys: ['ZIP_CODE'] }
 }
 
 module.exports = class ManagementService extends cds.ApplicationService {
