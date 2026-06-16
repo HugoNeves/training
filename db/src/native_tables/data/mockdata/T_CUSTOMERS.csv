@@ -1,0 +1,16 @@
+CUSTOMER_ID,NAME,EMAIL,PHONE,SINCE
+1,Ana Silva,ana.silva@email.pt,+351912345678,2019-03-15
+2,João Ferreira,joao.ferreira@gmail.com,+351963210987,2020-07-22
+3,Maria Santos,maria.santos@outlook.pt,+351934567890,2018-11-05
+4,Pedro Costa,pedro.costa@email.pt,+351916543210,2021-01-30
+5,Sofia Oliveira,sofia.oliveira@gmail.com,+351961234567,2019-09-14
+6,Rui Martins,rui.martins@empresa.pt,+351939876543,2022-02-08
+7,Inês Rodrigues,ines.rodrigues@email.pt,+351912109876,2020-05-19
+8,Carlos Pereira,carlos.pereira@gmail.com,+351964321098,2017-12-01
+9,Beatriz Alves,beatriz.alves@outlook.pt,+351937654321,2023-04-25
+10,Tiago Sousa,tiago.sousa@email.pt,+351919876543,2021-08-17
+11,Catarina Nunes,catarina.nunes@gmail.com,+351962345678,2018-06-30
+12,Marco Carvalho,marco.carvalho@empresa.pt,+351935432109,2022-10-12
+13,Filipa Gomes,filipa.gomes@email.pt,+351913456789,2020-03-03
+14,André Lima,andre.lima@gmail.com,+351961098765,2019-11-27
+15,Marta Fernandes,marta.fernandes@outlook.pt,+351938901234,2023-01-09

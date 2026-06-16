@@ -1,0 +1,21 @@
+CUSTOMER_ID,ADDRESS_ID,STREET,NUMBER,COMPLEMENT,ZIP_CODE
+1,1,Rua Augusta,45,,1000-001
+1,2,Rua do Ouro,12,2º Esq,1100-150
+2,1,Avenida da Liberdade,200,3º Dto,1050-024
+3,1,Rua de Santa Catarina,88,,4000-001
+3,2,Rua Álvares Cabral,33,1º,4050-313
+4,1,Praça do Comércio,7,,1200-109
+5,1,Rua de Cedofeita,156,Cave Dto,4100-136
+6,1,Avenida dos Aliados,55,4º,4000-001
+7,1,Rua Formosa,22,,4000-001
+7,2,Rua do Almada,78,2º Esq,4050-313
+8,1,Largo do Chiado,3,,1000-001
+9,1,Rua de Baixo,14,,2000-001
+10,1,Avenida Central,99,1º Dto,3000-001
+10,2,Rua Direita,67,,3800-001
+11,1,Rua dos Clerigos,11,,4000-001
+12,1,Rua de São Bento,203,3º,1300-200
+13,1,Rua Nova,5,,5000-083
+14,1,Rua do Porto,88,2º Dto,4200-072
+15,1,Avenida do Mar,1,,8500-509
+15,2,Rua da Praia,44,,8000-078
