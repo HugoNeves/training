@@ -15,13 +15,26 @@ module.exports = class ManagementService extends cds.ApplicationService {
 
         for (const [entity, { table, cols, keys }] of Object.entries(ENTITY_CONFIG)) {
             this.on('READ', entity, async (req) => {
-                const { where, limit, orderBy } = req.query.SELECT
-                const q = SELECT.from(table).columns(cols)
-                if (where)   q.where(where)
-                if (limit)   q.SELECT.limit   = limit
-                if (orderBy) q.SELECT.orderBy = orderBy
-                return db.run(q)
-            })
+    const { where, limit, orderBy, one } = req.query.SELECT
+    const q = SELECT.from(table).columns(cols)
+
+    if (req.params?.length > 0) {
+        const keyParam = req.params[0]
+        keys.forEach(k => {
+            const val = typeof keyParam === 'object' ? keyParam[k] : keyParam
+            q.where(`${k} =`, val)
+        })
+    } else if (where) {
+        q.where(where)
+    }
+
+    if (limit)   q.SELECT.limit   = limit
+    if (orderBy) q.SELECT.orderBy = orderBy
+
+    const result = await db.run(q)
+    if (one) return result[0] ?? null
+    return result
+})
 
             this.on('CREATE', entity, async (req) => {
                 await db.run(INSERT.into(table).entries(req.data))

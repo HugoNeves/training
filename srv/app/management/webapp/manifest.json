@@ -14,9 +14,9 @@
     "sap.ui": { "technology": "UI5" },
     "sap.ui5": {
         "rootView": {
-            "viewName": "management.view.Main",
+            "viewName": "management.view.App",
             "type": "XML",
-            "id": "mainView"
+            "id": "appView"
         },
         "models": {
             "i18n": {
@@ -28,6 +28,37 @@
                 }
             }
         },
-        "routing": {}
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "viewPath": "management.view",
+                "controlId": "appShell",
+                "controlAggregation": "pages",
+                "async": true
+            },
+            "routes": [
+                {
+                    "name": "main",
+                    "pattern": "",
+                    "target": "main"
+                },
+                {
+                    "name": "customerDetail",
+                    "pattern": "Customers/{customerId}",
+                    "target": "customerDetail"
+                }
+            ],
+            "targets": {
+                "main": {
+                    "viewName": "Main",
+                    "viewId": "mainView"
+                },
+                "customerDetail": {
+                    "viewName": "CustomerDetail",
+                    "viewId": "customerDetailView"
+                }
+            }
+        }
     }
 }

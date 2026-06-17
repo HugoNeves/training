@@ -293,6 +293,19 @@ onInit: function () {
     }
 },
 
+// Adiciona este método ao Main.controller.js, antes do onTabSelect:
+
+onCustomerRowSelect: function (oEvent) {
+    var oTable = this.byId("customersTable");
+    var iIndex = oTable.getSelectedIndex();
+    if (iIndex < 0) return;
+    var oContext    = oTable.getRows()[iIndex].getBindingContext();
+    var iCustomerId = oContext.getProperty("CUSTOMER_ID");
+    this.getOwnerComponent().getRouter().navTo("customerDetail", {
+        customerId: iCustomerId
+    });
+},
+
         onTabSelect: function () {}
     })
 })
