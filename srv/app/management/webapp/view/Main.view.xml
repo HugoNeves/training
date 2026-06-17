@@ -7,6 +7,16 @@
 
     <Page title="{i18n>appTitle}">
         <headerContent>
+
+        <!-- Adiciona este Button no headerContent do Main.view.xml, antes do Select de idioma -->
+<Button
+    id="eventsBtn"
+    icon="sap-icon://overlay"
+    text="Events"
+    press=".onOpenEventsPanel"
+    class="sapUiSmallMarginEnd"
+    tooltip="CAP Event Monitor"/>
+
             <Select id="languageSelect"
                     selectedKey="{state>/language}"
                     change=".onLanguageChange">

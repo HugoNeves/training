@@ -9,8 +9,9 @@ sap.ui.define([
     "sap/m/VBox",
     "sap/m/MessageToast",
     "sap/m/MessageBox",
-    "sap/ui/model/resource/ResourceModel"   // ← adiciona esta linha
-], function (Controller, Filter, FilterOperator, Dialog, Button, Input, Label, VBox, MessageToast, MessageBox, ResourceModel) {
+    "sap/ui/model/resource/ResourceModel",
+    "sap/ui/core/Fragment"   // ← adiciona esta linha
+], function (Controller, Filter, FilterOperator, Dialog, Button, Input, Label, VBox, MessageToast, MessageBox, ResourceModel, Fragment) {
 
     var mSearchFields = {
         Customers:  ["NAME", "EMAIL", "PHONE"],
@@ -291,6 +292,8 @@ onInit: function () {
             }), "i18n"
         );
     }
+
+    this._loadEvents();
 },
 
 // Adiciona este método ao Main.controller.js, antes do onTabSelect:
@@ -303,6 +306,116 @@ onCustomerRowSelect: function (oEvent) {
     var iCustomerId = oContext.getProperty("CUSTOMER_ID");
     this.getOwnerComponent().getRouter().navTo("customerDetail", {
         customerId: iCustomerId
+    });
+},
+
+_loadEvents: function () {
+    var that = this;
+    fetch("/api/events")
+        .then(function (r) { return r.json(); })
+        .then(function (aEvents) {
+            var oModel = new sap.ui.model.json.JSONModel({ all: aEvents, filtered: aEvents });
+            that.getView().setModel(oModel, "events");
+        });
+},
+ 
+_applyEventFilter: function () {
+    var oModel    = this.getView().getModel("events");
+    var aAll      = oModel.getProperty("/all");
+    var sEntity   = this.byId("evEntityFilter")  ? this.byId("evEntityFilter").getSelectedKey()  : "ALL";
+    var sPhase    = this.byId("evPhaseFilter")   ? this.byId("evPhaseFilter").getSelectedKey()   : "ALL";
+    var aFiltered = aAll.filter(function (ev) {
+        return (sEntity === "ALL" || ev.entity === sEntity)
+            && (sPhase  === "ALL" || ev.phase  === sPhase);
+    });
+    oModel.setProperty("/filtered", aFiltered);
+},
+ 
+onOpenEventsPanel: function () {
+    var oView = this.getView();
+    var that  = this;
+    if (!this._oEventsPanel) {
+        Fragment.load({
+            id: oView.getId() + "-events",
+            name: "management.view.EventsPanel",
+            type: "XML",
+            controller: this
+        }).then(function (oPopover) {
+            that._oEventsPanel = oPopover;
+            oView.addDependent(oPopover);
+            oPopover.openBy(oView.byId("eventsBtn"));
+            that._loadEvents();
+        }).catch(function (e) {
+            console.error("Fragment error:", e);
+        });
+    } else {
+        this._oEventsPanel.openBy(oView.byId("eventsBtn"));
+        this._loadEvents();
+    }
+},
+ 
+onCloseEventsPanel: function () {
+    if (this._oEventsPanel) this._oEventsPanel.close();
+},
+ 
+onEventFilterChange: function () {
+    this._applyEventFilter();
+},
+ 
+onEventToggle: function (oEvent) {
+    var oSwitch  = oEvent.getSource();
+    var oContext = oSwitch.getBindingContext("events");
+    var oModel   = this.getView().getModel("events");
+    var sId      = oContext.getProperty("id");
+    var bEnabled = oEvent.getParameter("state");
+ 
+    // optimistic update in model
+    var aAll = oModel.getProperty("/all");
+    aAll.forEach(function (ev) { if (ev.id === sId) ev.enabled = bEnabled; });
+    oModel.setProperty("/all", aAll);
+    this._applyEventFilter();
+ 
+    // persist to backend
+    fetch("/api/events/" + sId, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enabled: bEnabled })
+    }).catch(function (e) {
+        sap.m.MessageToast.show("Failed to update event: " + e.message);
+    });
+},
+ 
+onEnableAll: function () {
+    var oModel = this.getView().getModel("events");
+    var aAll   = oModel.getProperty("/all");
+    aAll.forEach(function (ev) { ev.enabled = true; });
+    oModel.setProperty("/all", aAll);
+    this._applyEventFilter();
+    aAll.forEach(function (ev) {
+        fetch("/api/events/" + ev.id, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ enabled: true })
+        });
+    });
+},
+ 
+onDisableAll: function () {
+    var oModel    = this.getView().getModel("events");
+    var aAll      = oModel.getProperty("/all");
+    var aFiltered = oModel.getProperty("/filtered");
+    var aIds      = aFiltered.map(function (ev) { return ev.id; });
+    aAll.forEach(function (ev) {
+        if (aIds.indexOf(ev.id) !== -1) ev.enabled = false;
+    });
+    oModel.setProperty("/all", aAll);
+    this._applyEventFilter();
+    aIds.forEach(function (sId) {
+        fetch("/api/events/" + sId, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ enabled: false })
+        });
     });
 },
 

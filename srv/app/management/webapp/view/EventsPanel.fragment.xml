@@ -1,0 +1,87 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <ResponsivePopover
+        title="⚡ CAP Event Monitor"
+        placement="Left"
+        contentWidth="450px"
+        contentHeight="80vh">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <!-- Filter bar -->
+                <HBox alignItems="Center" class="sapUiSmallMarginBottom" wrap="Wrap">
+                    <Label text="Entity:" class="sapUiSmallMarginEnd"/>
+                    <Select id="evEntityFilter" change=".onEventFilterChange" width="140px" class="sapUiSmallMarginEnd">
+                        <items>
+                            <core:Item key="ALL"        text="All Entities"/>
+                            <core:Item key="Customers"  text="Customers"/>
+                            <core:Item key="Orders"     text="Orders"/>
+                            <core:Item key="OrderItems" text="Order Items"/>
+                            <core:Item key="Products"   text="Products"/>
+                            <core:Item key="Addresses"  text="Addresses"/>
+                            <core:Item key="Shipping"   text="Shipping"/>
+                        </items>
+                    </Select>
+                    <Label text="Phase:" class="sapUiSmallMarginEnd"/>
+                    <Select id="evPhaseFilter" change=".onEventFilterChange" width="110px">
+                        <items>
+                            <core:Item key="ALL"    text="All Phases"/>
+                            <core:Item key="BEFORE" text="BEFORE"/>
+                            <core:Item key="ON"     text="ON"/>
+                            <core:Item key="AFTER"  text="AFTER"/>
+                        </items>
+                    </Select>
+                </HBox>
+
+                <!-- Bulk actions -->
+                <HBox class="sapUiSmallMarginBottom">
+                    <Button text="Enable All"  press=".onEnableAll"  type="Accept" class="sapUiSmallMarginEnd"/>
+                    <Button text="Disable All" press=".onDisableAll" type="Reject"/>
+                </HBox>
+
+                <!-- Event list -->
+                <List id="eventsList"
+                      items="{events>/filtered}"
+                      noDataText="No events match the filter."
+                      showSeparators="Inner">
+                    <items>
+                        <CustomListItem>
+                            <content>
+                                <VBox class="sapUiSmallMargin">
+                                    <HBox alignItems="Center" justifyContent="SpaceBetween">
+                                        <HBox alignItems="Center">
+                                            <ObjectStatus
+                                                text="{events>phase}"
+                                                state="{= ${events>phase} === 'BEFORE' ? 'Warning' : ${events>phase} === 'ON' ? 'Success' : 'Information'}"/>
+                                            <Text text=" {events>operation} → {events>entity}" class="sapUiSmallMarginBegin"/>
+                                        </HBox>
+                                        <Switch
+                                            state="{events>enabled}"
+                                            customTextOn="ON"
+                                            customTextOff="OFF"
+                                            change=".onEventToggle"
+                                            class="sapUiSmallMarginBegin"/>
+                                    </HBox>
+                                    <Text
+                                        text="{events>description}"
+                                        wrapping="true"
+                                        class="sapUiTinyMarginTop"
+                                        visible="{events>enabled}"/>
+                                    <MessageStrip
+                                        text="This event is disabled. Re-enable it to restore normal behaviour."
+                                        type="Warning"
+                                        showCloseButton="false"
+                                        visible="{= !${events>enabled}}"
+                                        class="sapUiTinyMarginTop"/>
+                                </VBox>
+                            </content>
+                        </CustomListItem>
+                    </items>
+                </List>
+            </VBox>
+        </content>
+    </ResponsivePopover>
+
+</core:FragmentDefinition>
