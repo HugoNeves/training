@@ -8,8 +8,9 @@ sap.ui.define([
     "sap/m/Label",
     "sap/m/VBox",
     "sap/m/MessageToast",
-    "sap/m/MessageBox"
-], function (Controller, Filter, FilterOperator, Dialog, Button, Input, Label, VBox, MessageToast, MessageBox) {
+    "sap/m/MessageBox",
+    "sap/ui/model/resource/ResourceModel"   // ← adiciona esta linha
+], function (Controller, Filter, FilterOperator, Dialog, Button, Input, Label, VBox, MessageToast, MessageBox, ResourceModel) {
 
     var mSearchFields = {
         Customers:  ["NAME", "EMAIL", "PHONE"],
@@ -260,6 +261,37 @@ sap.ui.define([
                 }.bind(this)
             })
         },
+
+onLanguageChange: function (oEvent) {
+    var sLocale = oEvent.getParameter("selectedItem").getKey();
+    sap.ui.getCore().getConfiguration().setLanguage(sLocale);
+    this.getView().setModel(
+        new ResourceModel({
+            bundleName: "management.i18n.i18n",
+            supportedLocales: ["", "pt"],
+            fallbackLocale: ""
+        }), "i18n"
+    );
+    localStorage.setItem("app_language", sLocale);
+    this.byId("languageSelect").setSelectedKey(sLocale);
+},
+
+onInit: function () {
+    var sSaved = localStorage.getItem("app_language") || "en";
+    var oStateModel = new sap.ui.model.json.JSONModel({ language: sSaved });
+    this.getView().setModel(oStateModel, "state");
+
+    if (sSaved === "pt") {
+        sap.ui.getCore().getConfiguration().setLanguage(sSaved);
+        this.getView().setModel(
+            new ResourceModel({
+                bundleName: "management.i18n.i18n",
+                supportedLocales: ["", "pt"],
+                fallbackLocale: ""
+            }), "i18n"
+        );
+    }
+},
 
         onTabSelect: function () {}
     })

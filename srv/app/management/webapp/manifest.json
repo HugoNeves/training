@@ -18,6 +18,16 @@
             "type": "XML",
             "id": "mainView"
         },
+        "models": {
+            "i18n": {
+                "type": "sap/ui/model/resource/ResourceModel",
+                "settings": {
+                    "bundleName": "management.i18n.i18n",
+                    "supportedLocales": ["", "pt"],
+                    "fallbackLocale": ""
+                }
+            }
+        },
         "routing": {}
     }
 }

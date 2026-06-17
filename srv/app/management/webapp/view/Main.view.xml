@@ -7,140 +7,150 @@
 
     <App>
         <pages>
-            <Page title="Management App">
+            <Page title="{i18n>appTitle}">
+                <headerContent>
+                    <Select id="languageSelect" 
+        selectedKey="{state>/language}" 
+        change=".onLanguageChange">
+    <items>
+        <core:Item xmlns:core="sap.ui.core" key="en" text="🇬🇧 EN"/>
+        <core:Item xmlns:core="sap.ui.core" key="pt" text="🇵🇹 PT"/>
+    </items>
+</Select>
+                </headerContent>
                 <content>
                     <IconTabBar id="tabBar" select=".onTabSelect" expandable="false" stretchContentHeight="true">
                         <items>
 
-                            <IconTabFilter text="Customers" key="Customers">
+                            <IconTabFilter text="{i18n>tab_customers}" key="Customers">
                                 <content>
                                     <t:Table id="customersTable" rows="{/Customers}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
-                                                <SearchField placeholder="Search customers..." liveChange=".onSearch" width="30%"/>
+                                                <SearchField placeholder="{i18n>search_customers}" liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
                                                 <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
                                                 <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
-                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                                <Button text="{i18n>btn_new}" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
                                         <t:columns>
-                                            <t:Column width="80px"><Label text="ID"/><t:template><Text text="{CUSTOMER_ID}"/></t:template></t:Column>
-                                            <t:Column><Label text="Name"/><t:template><Text text="{NAME}"/></t:template></t:Column>
-                                            <t:Column><Label text="Email"/><t:template><Text text="{EMAIL}"/></t:template></t:Column>
-                                            <t:Column><Label text="Phone"/><t:template><Text text="{PHONE}"/></t:template></t:Column>
-                                            <t:Column><Label text="Since"/><t:template><Text text="{SINCE}"/></t:template></t:Column>
+                                            <t:Column width="80px"><Label text="{i18n>lbl_customer_id}"/><t:template><Text text="{CUSTOMER_ID}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_name}"/><t:template><Text text="{NAME}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_email}"/><t:template><Text text="{EMAIL}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_phone}"/><t:template><Text text="{PHONE}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_since}"/><t:template><Text text="{SINCE}"/></t:template></t:Column>
                                         </t:columns>
                                     </t:Table>
                                 </content>
                             </IconTabFilter>
 
-                            <IconTabFilter text="Orders" key="Orders">
+                            <IconTabFilter text="{i18n>tab_orders}" key="Orders">
                                 <content>
                                     <t:Table id="ordersTable" rows="{/Orders}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
-                                                <SearchField placeholder="Search orders..." liveChange=".onSearch" width="30%"/>
+                                                <SearchField placeholder="{i18n>search_orders}" liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
                                                 <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
                                                 <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
-                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                                <Button text="{i18n>btn_new}" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
                                         <t:columns>
-                                            <t:Column width="80px"><Label text="Order ID"/><t:template><Text text="{ORDER_ID}"/></t:template></t:Column>
-                                            <t:Column><Label text="Customer ID"/><t:template><Text text="{CUSTOMER_ID}"/></t:template></t:Column>
-                                            <t:Column><Label text="Date"/><t:template><Text text="{ORDER_DATE}"/></t:template></t:Column>
-                                            <t:Column><Label text="Address ID"/><t:template><Text text="{ADDRESS_ID}"/></t:template></t:Column>
+                                            <t:Column width="80px"><Label text="{i18n>lbl_order_id}"/><t:template><Text text="{ORDER_ID}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_customer_id}"/><t:template><Text text="{CUSTOMER_ID}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_order_date}"/><t:template><Text text="{ORDER_DATE}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_address_id}"/><t:template><Text text="{ADDRESS_ID}"/></t:template></t:Column>
                                         </t:columns>
                                     </t:Table>
                                 </content>
                             </IconTabFilter>
 
-                            <IconTabFilter text="Products" key="Products">
+                            <IconTabFilter text="{i18n>tab_products}" key="Products">
                                 <content>
                                     <t:Table id="productsTable" rows="{/Products}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
-                                                <SearchField placeholder="Search products..." liveChange=".onSearch" width="30%"/>
+                                                <SearchField placeholder="{i18n>search_products}" liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
                                                 <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
                                                 <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
-                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                                <Button text="{i18n>btn_new}" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
                                         <t:columns>
-                                            <t:Column width="80px"><Label text="ID"/><t:template><Text text="{PRODUCT_ID}"/></t:template></t:Column>
-                                            <t:Column><Label text="Description"/><t:template><Text text="{DESCRIPTIONS}"/></t:template></t:Column>
-                                            <t:Column><Label text="Unit Price"/><t:template><Text text="{UNIT_PRICE}"/></t:template></t:Column>
-                                            <t:Column><Label text="Unit Cost"/><t:template><Text text="{UNIT_COST}"/></t:template></t:Column>
-                                            <t:Column><Label text="Unit Weight"/><t:template><Text text="{UNIT_WEIGHT}"/></t:template></t:Column>
+                                            <t:Column width="80px"><Label text="{i18n>lbl_product_id}"/><t:template><Text text="{PRODUCT_ID}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_descriptions}"/><t:template><Text text="{DESCRIPTIONS}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_unit_price}"/><t:template><Text text="{UNIT_PRICE}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_unit_cost}"/><t:template><Text text="{UNIT_COST}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_unit_weight}"/><t:template><Text text="{UNIT_WEIGHT}"/></t:template></t:Column>
                                         </t:columns>
                                     </t:Table>
                                 </content>
                             </IconTabFilter>
 
-                            <IconTabFilter text="Addresses" key="Addresses">
+                            <IconTabFilter text="{i18n>tab_addresses}" key="Addresses">
                                 <content>
                                     <t:Table id="addressesTable" rows="{/Addresses}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
-                                                <SearchField placeholder="Search addresses..." liveChange=".onSearch" width="30%"/>
+                                                <SearchField placeholder="{i18n>search_addresses}" liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
                                                 <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
                                                 <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
-                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                                <Button text="{i18n>btn_new}" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
                                         <t:columns>
-                                            <t:Column width="100px"><Label text="Customer ID"/><t:template><Text text="{CUSTOMER_ID}"/></t:template></t:Column>
-                                            <t:Column width="100px"><Label text="Address ID"/><t:template><Text text="{ADDRESS_ID}"/></t:template></t:Column>
-                                            <t:Column><Label text="Street"/><t:template><Text text="{STREET}"/></t:template></t:Column>
-                                            <t:Column width="80px"><Label text="Number"/><t:template><Text text="{NUMBER}"/></t:template></t:Column>
-                                            <t:Column><Label text="Complement"/><t:template><Text text="{COMPLEMENT}"/></t:template></t:Column>
-                                            <t:Column width="100px"><Label text="ZIP Code"/><t:template><Text text="{ZIP_CODE}"/></t:template></t:Column>
+                                            <t:Column width="100px"><Label text="{i18n>lbl_customer_id}"/><t:template><Text text="{CUSTOMER_ID}"/></t:template></t:Column>
+                                            <t:Column width="100px"><Label text="{i18n>lbl_address_id}"/><t:template><Text text="{ADDRESS_ID}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_street}"/><t:template><Text text="{STREET}"/></t:template></t:Column>
+                                            <t:Column width="80px"><Label text="{i18n>lbl_number}"/><t:template><Text text="{NUMBER}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_complement}"/><t:template><Text text="{COMPLEMENT}"/></t:template></t:Column>
+                                            <t:Column width="100px"><Label text="{i18n>lbl_zip_code}"/><t:template><Text text="{ZIP_CODE}"/></t:template></t:Column>
                                         </t:columns>
                                     </t:Table>
                                 </content>
                             </IconTabFilter>
 
-                            <IconTabFilter text="Order Items" key="OrderItems">
+                            <IconTabFilter text="{i18n>tab_orderItems}" key="OrderItems">
                                 <content>
                                     <t:Table id="orderItemsTable" rows="{/OrderItems}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
-                                                <SearchField placeholder="Search order items..." liveChange=".onSearch" width="30%"/>
+                                                <SearchField placeholder="{i18n>search_orderItems}" liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
                                                 <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
                                                 <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
-                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                                <Button text="{i18n>btn_new}" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
                                         <t:columns>
-                                            <t:Column width="100px"><Label text="Order ID"/><t:template><Text text="{ORDER_ID}"/></t:template></t:Column>
-                                            <t:Column width="80px"><Label text="Item ID"/><t:template><Text text="{ITEM_ID}"/></t:template></t:Column>
-                                            <t:Column width="100px"><Label text="Product ID"/><t:template><Text text="{PRODUCT_ID}"/></t:template></t:Column>
-                                            <t:Column width="100px"><Label text="Quantity"/><t:template><Text text="{QUANTITY}"/></t:template></t:Column>
+                                            <t:Column width="100px"><Label text="{i18n>lbl_order_id}"/><t:template><Text text="{ORDER_ID}"/></t:template></t:Column>
+                                            <t:Column width="80px"><Label text="{i18n>lbl_item_id}"/><t:template><Text text="{ITEM_ID}"/></t:template></t:Column>
+                                            <t:Column width="100px"><Label text="{i18n>lbl_product_id}"/><t:template><Text text="{PRODUCT_ID}"/></t:template></t:Column>
+                                            <t:Column width="100px"><Label text="{i18n>lbl_quantity}"/><t:template><Text text="{QUANTITY}"/></t:template></t:Column>
                                         </t:columns>
                                     </t:Table>
                                 </content>
                             </IconTabFilter>
 
-                            <IconTabFilter text="Shipping" key="Shipping">
+                            <IconTabFilter text="{i18n>tab_shipping}" key="Shipping">
                                 <content>
                                     <t:Table id="shippingTable" rows="{/Shipping}" visibleRowCount="15" enableBusyIndicator="true" selectionMode="Single">
                                         <t:toolbar>
                                             <Toolbar>
-                                                <SearchField placeholder="Search shipping..." liveChange=".onSearch" width="30%"/>
+                                                <SearchField placeholder="{i18n>search_shipping}" liveChange=".onSearch" width="30%"/>
                                                 <ToolbarSpacer/>
                                                 <Button icon="sap-icon://edit" press=".onEdit" tooltip="Edit"/>
                                                 <Button icon="sap-icon://delete" press=".onDelete" tooltip="Delete" type="Reject"/>
-                                                <Button text="New" icon="sap-icon://add" press=".onAdd"/>
+                                                <Button text="{i18n>btn_new}" icon="sap-icon://add" press=".onAdd"/>
                                             </Toolbar>
                                         </t:toolbar>
                                         <t:columns>
-                                            <t:Column width="120px"><Label text="ZIP Code"/><t:template><Text text="{ZIP_CODE}"/></t:template></t:Column>
-                                            <t:Column><Label text="Shipping Rate per Weight"/><t:template><Text text="{SHIPPING_RATE_PER_WEIGHT}"/></t:template></t:Column>
+                                            <t:Column width="120px"><Label text="{i18n>lbl_zip_code}"/><t:template><Text text="{ZIP_CODE}"/></t:template></t:Column>
+                                            <t:Column><Label text="{i18n>lbl_shipping_rate}"/><t:template><Text text="{SHIPPING_RATE_PER_WEIGHT}"/></t:template></t:Column>
                                         </t:columns>
                                     </t:Table>
                                 </content>
